@@ -1,0 +1,475 @@
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+  &lt;title&gt;Unamandla Khuzwayo — Cinematography, Camera &amp; Finishing Portfolio&lt;/title&gt;
+  &lt;style&gt;
+    :root {
+      --bg: #0b0d10;
+      --surface: #12151b;
+      --surface-alt: #181c24;
+      --border: #252b36;
+      --text: #f3f5f8;
+      --text-secondary: #b4bcc9;
+      --text-muted: #828c9e;
+      --accent: #e0a952;
+      --accent-soft: rgba(224, 169, 82, 0.14);
+      --accent-border: rgba(224, 169, 82, 0.35);
+      --teal: #58b8a8;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      background:
+        radial-gradient(circle at 12% 0%, rgba(224, 169, 82, 0.08), transparent 38%),
+        radial-gradient(circle at 88% 10%, rgba(88, 184, 168, 0.06), transparent 34%),
+        var(--bg);
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 13, 16, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-size: 0.84rem;
+    }
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+    nav.nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+    nav.nav-links a:hover { color: var(--accent); }
+    .hero {
+      padding: 68px 0 56px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.4vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .hero-roles {
+      font-size: clamp(1rem, 1.8vw, 1.16rem);
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+    .hero-bio {
+      max-width: 720px;
+      color: var(--text-secondary);
+      font-size: 1.04rem;
+      margin-bottom: 28px;
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 28px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 30px;
+    }
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .meta-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #0d0e11;
+    }
+    .btn-primary:hover { background: #eab968; }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent-border);
+      background: var(--surface-alt);
+    }
+    section.section {
+      padding: 58px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .section-title {
+      font-size: clamp(1.5rem, 2.8vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 28px;
+    }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .project-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .project-index {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+    .project-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .project-card h3 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .project-summary {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+    .credits-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .credit-pill {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1px solid var(--border);
+      margin-top: 4px;
+    }
+    .specs-table th,
+    .specs-table td {
+      text-align: left;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      font-size: 0.9rem;
+    }
+    .specs-table th {
+      width: 36%;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 600;
+      padding-right: 12px;
+    }
+    .specs-table td { color: var(--text-secondary); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .contact-card-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .contact-card-value {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .contact-card-value a:hover { color: var(--accent); }
+    footer.footer {
+      padding: 32px 0 48px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header class="topbar"&gt;
+    &lt;div class="container topbar-inner"&gt;
+      &lt;a href="#bio" class="brand"&gt;
+        &lt;span class="brand-dot" aria-hidden="true"&gt;&lt;/span&gt;
+        &lt;span&gt;Unamandla Khuzwayo&lt;/span&gt;
+      &lt;/a&gt;
+      &lt;nav class="nav-links" aria-label="Primary Navigation"&gt;
+        &lt;a href="#bio"&gt;Bio&lt;/a&gt;
+        &lt;a href="#projects"&gt;Projects&lt;/a&gt;
+        &lt;a href="#contact"&gt;Contact&lt;/a&gt;
+      &lt;/nav&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;section id="bio" class="hero"&gt;
+      &lt;div class="container"&gt;
+        &lt;div class="eyebrow"&gt;Cinematography • Lighting • DIT • Color Finishing&lt;/div&gt;
+        &lt;h1&gt;Unamandla Godslove Khuzwayo&lt;/h1&gt;
+        &lt;p class="hero-roles"&gt;Camera Operator • 1st AC / Focus Puller • Gaffer • Key Grip • DIT / Data Manager • Colorist&lt;/p&gt;
+        &lt;p class="hero-bio"&gt;
+          Camera, lighting, and finishing specialist based in Durban and Johannesburg, South Africa. From on-set exposure, focus, and checksum-verified media management to color grading in DaVinci Resolve Studio, carrying one cohesive visual pipeline from capture to final master.
+        &lt;/p&gt;
+        &lt;div class="meta-strip"&gt;
+          &lt;div class="meta-item"&gt;
+            &lt;span class="meta-label"&gt;Base&lt;/span&gt;
+            &lt;span&gt;Durban &amp; Johannesburg, South Africa (Available to Travel)&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div class="meta-item"&gt;
+            &lt;span class="meta-label"&gt;Studio / Office&lt;/span&gt;
+            &lt;span&gt;15 Smit Street, Johannesburg, 2001&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div class="meta-item"&gt;
+            &lt;span class="meta-label"&gt;Rates&lt;/span&gt;
+            &lt;span&gt;Day rates available on request&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="hero-actions"&gt;
+          &lt;a href="#projects" class="btn btn-primary"&gt;View Project Specs&lt;/a&gt;
+          &lt;a href="#contact" class="btn btn-secondary"&gt;Contact for Bookings&lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;section id="projects" class="section"&gt;
+      &lt;div class="container"&gt;
+        &lt;div class="section-kicker"&gt;Selected 2026 Slate&lt;/div&gt;
+        &lt;h2 class="section-title"&gt;Featured Productions &amp; Technical Specifications&lt;/h2&gt;
+
+        &lt;div class="projects-grid"&gt;
+          &lt;article class="project-card"&gt;
+            &lt;div class="project-top"&gt;
+              &lt;span class="project-index"&gt;Production 01 • 2026&lt;/span&gt;
+              &lt;span class="project-tag"&gt;Short Film Drama • 15 Curated Stills&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;h3&gt;Umthwalo&lt;/h3&gt;
+            &lt;p class="project-summary"&gt;
+              Atmospheric short film drama pairing deep natural shadows with controlled contrast and end-to-end color pipeline continuity.
+            &lt;/p&gt;
+            &lt;div class="credits-list" aria-label="Umthwalo Credits"&gt;
+              &lt;span class="credit-pill"&gt;Camera Operator&lt;/span&gt;
+              &lt;span class="credit-pill"&gt;1st AC (Focus Puller)&lt;/span&gt;
+              &lt;span class="credit-pill"&gt;Gaffer&lt;/span&gt;
+              &lt;span class="credit-pill"&gt;Key Grip&lt;/span&gt;
+              &lt;span class="credit-pill"&gt;DIT&lt;/span&gt;
+              &lt;span class="credit-pill"&gt;Data Wrangler&lt;/span&gt;
+              &lt;span class="credit-pill"&gt;Colorist&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;table class="specs-table"&gt;
+              &lt;tbody&gt;
+                &lt;tr&gt;
+                  &lt;th scope="row"&gt;Camera &amp; Lenses&lt;/th&gt;
+                  &lt;td&gt;ARRI Classic, Cinema Lenses&lt;/td&gt;
+                &lt;/tr&gt;
+                &lt;tr&gt;
+                  &lt;th scope="row"&gt;Recording Format&lt;/th&gt;
+                  &lt;td&gt;Apple ProRes 4444&lt;/td&gt;
+                &lt;/tr&gt;
+                &lt;tr&gt;
+                  &lt;th scope="row"&gt;Workflow &amp; Finish&lt;/th&gt;
+                  &lt;td&gt;DaVinci Resolve Studio (DaVinci Wide Gamut, Color Space Transforms, Rec.709 / Rec.2020 deliverables) &amp; xxHash64 / MD5 checksum offloads&lt;/td&gt;
+                &lt;/tr&gt;
+              &lt;/tbody&gt;
+            &lt;/table&gt;
+          &lt;/article&gt;
+
+          &lt;article class="project-card"&gt;
+            &lt;div class="project-top"&gt;
+              &lt;span class="project-index"&gt;Production 02 • 2026&lt;/span&gt;
+              &lt;span class="project-tag"&gt;Documentary Drama • 14 Curated Stills&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;h3&gt;The Audit&lt;/h3&gt;
+            &lt;p class="project-summary"&gt;
+              Multi-camera documentary drama built on tight inter-camera color matching, timecode discipline, and verified dual-drive media integrity.
+            &lt;/p&gt;
+            &lt;div class="credits-list" aria-label="The Audit Credits"&gt;
+              &lt;span class="credit-pill"&gt;Gaffer&lt;/span&gt;
+              &lt;span class="credit-pill"&gt;DIT&lt;/span&gt;
+              &lt;span class="credit-pill"&gt;Data Manager&lt;/span&gt;
+              &lt;span class="credit-pill"&gt;Data Wrangler&lt;/span&gt;
+              &lt;span class="credit-pill"&gt;Colorist&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;table class="specs-table"&gt;
+              &lt;tbody&gt;
+                &lt;tr&gt;
+                  &lt;th scope="row"&gt;Camera &amp; Lenses&lt;/th&gt;
+                  &lt;td&gt;Canon EOS C70 (Multi-Cam), Sony Cinema Lenses&lt;/td&gt;
+                &lt;/tr&gt;
+                &lt;tr&gt;
+                  &lt;th scope="row"&gt;Recording Format&lt;/th&gt;
+                  &lt;td&gt;XF-AVC / XAVC&lt;/td&gt;
+                &lt;/tr&gt;
+                &lt;tr&gt;
+                  &lt;th scope="row"&gt;Workflow &amp; Finish&lt;/th&gt;
+                  &lt;td&gt;Multi-cam sync, dual-drive checksum verification, and split-complementary color grading in DaVinci Resolve Studio&lt;/td&gt;
+                &lt;/tr&gt;
+              &lt;/tbody&gt;
+            &lt;/table&gt;
+          &lt;/article&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;section id="contact" class="section"&gt;
+      &lt;div class="container"&gt;
+        &lt;div class="section-kicker"&gt;Direct Enquiries&lt;/div&gt;
+        &lt;h2 class="section-title"&gt;Contact Details&lt;/h2&gt;
+        &lt;div class="contact-grid"&gt;
+          &lt;div class="contact-card"&gt;
+            &lt;div class="contact-card-label"&gt;Email&lt;/div&gt;
+            &lt;div class="contact-card-value"&gt;
+              &lt;a href="mailto:unamandlakhuzwayo@gmail.com?subject=Production%20%2F%20Post%20Booking%20Enquiry"&gt;unamandlakhuzwayo@gmail.com&lt;/a&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class="contact-card"&gt;
+            &lt;div class="contact-card-label"&gt;Phone / WhatsApp&lt;/div&gt;
+            &lt;div class="contact-card-value"&gt;
+              &lt;a href="tel:+27826195068"&gt;082 619 5068 (+27 82 619 5068)&lt;/a&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class="contact-card"&gt;
+            &lt;div class="contact-card-label"&gt;Instagram&lt;/div&gt;
+            &lt;div class="contact-card-value"&gt;@call.me_uno&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class="contact-card"&gt;
+            &lt;div class="contact-card-label"&gt;Studio / Office Address&lt;/div&gt;
+            &lt;div class="contact-card-value"&gt;15 Smit Street, Johannesburg, 2001&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;div class="container footer"&gt;
+      &lt;span&gt;© 2026 Unamandla Godslove Khuzwayo — Cinematography, Camera, DIT &amp; Color Finishing&lt;/span&gt;
+      &lt;span&gt;Durban &amp; Johannesburg, South Africa&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;
